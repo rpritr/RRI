@@ -28,6 +28,7 @@ function damagePlayer() {
 	player.flashRed = true;
 	if (player.hp <= 0) {
 		world.state = GAME_STATES.GAME_OVER;
+		recordSessionScore();
 	}
 }
 
@@ -75,4 +76,17 @@ function updatePlayer(dt) {
 	// Omejitev na platno (clamp).
 	player.x = Math.max(0, Math.min(world.W - player.w, player.x));
 	player.y = Math.max(0, Math.min(world.H - player.h, player.y));
+
+	if (world.door && aabbOverlap(player, world.door)) {
+		enterNextLevel();
+	}
+
+	if (
+		world.healthPickup &&
+		player.hp < player.maxHp &&
+		aabbOverlap(player, world.healthPickup)
+	) {
+		player.hp = Math.min(player.maxHp, player.hp + HEALTH_PICKUP_AMOUNT);
+		world.healthPickup = null;
+	}
 }

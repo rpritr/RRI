@@ -1,5 +1,27 @@
 const ENEMY_WALK_FRAME_DURATION = 0.1;
 
+function spawnHealthPickup(enemies) {
+	for (let attempt = 0; attempt < 100; attempt++) {
+		const pickup = {
+			x: 40 + Math.random() * (world.W - 80 - HEALTH_PICKUP_SIZE),
+			y: 40 + Math.random() * (world.H - 80 - HEALTH_PICKUP_SIZE),
+			w: HEALTH_PICKUP_SIZE,
+			h: HEALTH_PICKUP_SIZE,
+		};
+		const blockedByWall = walls.some((wall) => aabbOverlap(pickup, wall));
+		const blockedByEnemy = enemies.some((enemy) => aabbOverlap(pickup, enemy));
+		const blockedByPlayer = aabbOverlap(pickup, world.player);
+		const blockedByDoor = world.door && aabbOverlap(pickup, world.door);
+
+		if (!blockedByWall && !blockedByEnemy && !blockedByPlayer && !blockedByDoor) {
+			world.healthPickup = pickup;
+			return;
+		}
+	}
+
+	world.healthPickup = null;
+}
+
 function spawnWave(n) {
 	if (!Number.isInteger(n) || n < 1) {
 		throw new RangeError("Wave number must be a positive integer.");
@@ -69,6 +91,10 @@ function spawnWave(n) {
 
 	world.wave = n;
 	world.enemies = enemies;
+	world.healthPickup = null;
+	if (n % 3 === 0) {
+		spawnHealthPickup(enemies);
+	}
 }
 
 function updateEnemies(dt) {

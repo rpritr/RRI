@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P16 — Starter (Teden 1)</title>
+  <title>Survival: The Final Wave</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main>
-    <h1>P16 — Razvoj iger · Starter</h1>
-    <p class="hint">Premikanje: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · Sprint: <kbd>Shift</kbd> · Premor: <kbd>P</kbd> · Celozaslonsko: <kbd>F</kbd> <button id="fullscreen-button" type="button">Celozaslonsko</button></p>
-    <canvas id="game" width="800" height="450" aria-label="Igralno polje"></canvas>
+    <h1>Survival: The Final Wave</h1>
+    <p class="hint">Move: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · Sprint: <kbd>Shift</kbd> · Pause: <kbd>P</kbd> · Mute: <kbd>M</kbd> · Fullscreen: <kbd>F</kbd> <button id="fullscreen-button" type="button">Fullscreen</button></p>
+    <canvas id="game" width="800" height="450" aria-label="Game field"></canvas>
+    <section class="scoreboard" aria-label="Scoreboard">
+      <h2>Scoreboard</h2>
+      <ol id="scoreboard-list"></ol>
+    </section>
   </main>
   <script src="js/config.js"></script>
   <script src="js/world.js"></script>

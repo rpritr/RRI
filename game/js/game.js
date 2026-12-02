@@ -6,20 +6,100 @@
  * Teden 2+: tukaj dodamo sovražnika in trke.
  */
 let lastTime = 0;
+const SCOREBOARD_KEY = "survivalTheFinalWaveScores";
+const SCOREBOARD_LIMIT = 5;
+
+function getSessionScores() {
+	try {
+		const scores = JSON.parse(sessionStorage.getItem(SCOREBOARD_KEY));
+		return Array.isArray(scores) ? scores : [];
+	} catch (error) {
+		console.error("Could not read the session scoreboard.", error);
+		return [];
+	}
+}
+
+function renderSessionScores() {
+	const list = document.getElementById("scoreboard-list");
+	if (!list) return;
+
+	const scores = getSessionScores();
+	list.replaceChildren();
+
+	if (scores.length === 0) {
+		const emptyItem = document.createElement("li");
+		emptyItem.textContent = "No completed runs yet";
+		list.appendChild(emptyItem);
+		return;
+	}
+
+	scores.forEach((entry) => {
+		const item = document.createElement("li");
+		item.textContent = `${entry.score} points — Wave ${entry.wave}`;
+		list.appendChild(item);
+	});
+}
+
+function recordSessionScore() {
+	if (world.scoreRecorded) return;
+	world.scoreRecorded = true;
+
+	const scores = getSessionScores();
+	scores.push({ score: world.score, wave: world.wave });
+	scores.sort((a, b) => b.score - a.score);
+
+	try {
+		sessionStorage.setItem(
+			SCOREBOARD_KEY,
+			JSON.stringify(scores.slice(0, SCOREBOARD_LIMIT)),
+		);
+	} catch (error) {
+		console.error("Could not save the session scoreboard.", error);
+	}
+
+	renderSessionScores();
+}
+
+function createDoor() {
+	const doorWidth = 32;
+	const doorHeight = 96;
+	world.door = {
+		x: world.W - doorWidth,
+		y: (world.H - doorHeight) / 2,
+		w: doorWidth,
+		h: doorHeight,
+	};
+}
+
+function enterNextLevel() {
+	world.door = null;
+	world.healthPickup = null;
+	world.bullets.length = 0;
+	walls = generateRandomWalls();
+
+	world.player.x = world.W / 2 - world.player.w / 2;
+	world.player.y = world.H / 2 - world.player.h / 2;
+	spawnWave(world.wave + 1);
+}
 
 function resetGame() {
 	world.player = createPlayer();
 	world.enemies = [];
 	world.wave = 0;
+	world.door = null;
+	world.healthPickup = null;
+	walls = INITIAL_WALLS.map((wall) => ({ ...wall }));
 	spawnWave(1);
 	world.bullets.length = 0;
 	world.score = 0;
+	world.scoreRecorded = false;
 	world.keys = { w: false, a: false, s: false, d: false, shift: false };
 	world.state = GAME_STATES.PLAYING;
 	lastTime = 0;
 }
 
 resetGame();
+renderSessionScores();
 bindInput();
 
 window.addEventListener("keydown", (event) => {
@@ -49,7 +129,11 @@ function update(timestamp) {
 			updateBullets(dt);
 			// Start the next wave only after every enemy in the current wave is removed.
 			if (world.enemies.length === 0) {
-				spawnWave(world.wave + 1);
+				if (world.wave % 2 === 0 && world.door === null) {
+					createDoor();
+				} else if (world.door === null) {
+					spawnWave(world.wave + 1);
+				}
 			}
 		}
 	}

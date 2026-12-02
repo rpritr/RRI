@@ -15,6 +15,22 @@ function normalizeKey(key) {
 
 // --- Tipkovnica -------------------------------------------------------------
 function bindInput() {
+	function startMusic() {
+		if (!world.musicMuted) {
+			world.music.play().catch((error) => {
+				console.error("Could not play background music.", error);
+			});
+		}
+	}
+
+	function toggleMusic() {
+		world.musicMuted = !world.musicMuted;
+		world.music.muted = world.musicMuted;
+		if (!world.musicMuted) {
+			startMusic();
+		}
+	}
+
 	function toggleFullscreen() {
 		const isFullscreen =
 			document.fullscreenElement === world.canvas ||
@@ -49,8 +65,8 @@ function bindInput() {
 			document.webkitFullscreenElement === world.canvas;
 		fullscreenButton.textContent =
 			isFullscreen
-				? "Zapri celozaslonsko"
-				: "Celozaslonsko";
+				? "Exit Fullscreen"
+				: "Fullscreen";
 	}
 
 	document.addEventListener("fullscreenchange", updateFullscreenButton);
@@ -69,11 +85,13 @@ function bindInput() {
 	world.canvas.addEventListener("mousemove", updateMousePosition);
 	world.canvas.addEventListener("click", (event) => {
 		updateMousePosition(event);
+		startMusic();
 		shootBullet();
 	});
 
 	window.addEventListener("keydown", (event) => {
 		const key = normalizeKey(event.key.toLowerCase());
+		startMusic();
 		if (key === "f" && !event.repeat) {
 			event.preventDefault();
 			toggleFullscreen();
@@ -85,6 +103,10 @@ function bindInput() {
 			} else if (world.state === GAME_STATES.PAUSED) {
 				world.state = GAME_STATES.PLAYING;
 			}
+		}
+
+		if (key === "m" && !event.repeat) {
+			toggleMusic();
 		}
 
 		if (key in world.keys) {

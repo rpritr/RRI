@@ -94,6 +94,16 @@ wallTexture.addEventListener("error", () => {
 });
 wallTexture.src = "assets/wall.jpg";
 
+let doorTexture = null;
+const doorTextureImage = new Image();
+doorTextureImage.addEventListener("load", () => {
+	doorTexture = doorTextureImage;
+});
+doorTextureImage.addEventListener("error", () => {
+	console.error(`Could not load door texture: ${doorTextureImage.src}`);
+});
+doorTextureImage.src = "assets/door.png";
+
 // --- Risanje ----------------------------------------------------------------
 function draw() {
 	const { ctx, W, H, player, enemies, bullets } = world;
@@ -105,6 +115,40 @@ function draw() {
 	ctx.fillStyle = wallPattern ?? "#6b7280";
 	for (const wall of walls) {
 		ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+	}
+
+	// Level door.
+	if (world.door) {
+		if (doorTexture) {
+			ctx.drawImage(
+				doorTexture,
+				world.door.x,
+				world.door.y,
+				world.door.w,
+				world.door.h,
+			);
+		} else {
+			ctx.fillStyle = "#facc15";
+			ctx.fillRect(world.door.x, world.door.y, world.door.w, world.door.h);
+		}
+	}
+
+	if (world.healthPickup) {
+		ctx.fillStyle = "#22c55e";
+		ctx.fillRect(world.healthPickup.x, world.healthPickup.y, world.healthPickup.w, world.healthPickup.h);
+		ctx.fillStyle = "#ffffff";
+		ctx.fillRect(
+			world.healthPickup.x + world.healthPickup.w / 2 - 3,
+			world.healthPickup.y + 5,
+			6,
+			world.healthPickup.h - 10,
+		);
+		ctx.fillRect(
+			world.healthPickup.x + 5,
+			world.healthPickup.y + world.healthPickup.h / 2 - 3,
+			world.healthPickup.w - 10,
+			6,
+		);
 	}
 
 	// Sovražniki.

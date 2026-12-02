@@ -63,6 +63,31 @@ kbd {
   background: #242831;
 }
 
+.scoreboard {
+  width: 800px;
+  max-width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #3c4048;
+  border-radius: 6px;
+  background: #1a1d23;
+}
+
+.scoreboard h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.scoreboard ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #c8ccd1;
+}
+
+.scoreboard li {
+  padding: 0.15rem 0;
+}
+
 #game {
   display: block;
   background: #1a1d23;
