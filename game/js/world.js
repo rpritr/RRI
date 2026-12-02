@@ -1,10 +1,8 @@
-import { GAME_STATES } from "./config.js";
-
 // --- Platno -----------------------------------------------------------------
 const canvas = document.getElementById("game");
 
 // --- Skupno stanje ----------------------------------------------------------
-export const world = {
+var world = {
 	canvas,
 	ctx: canvas.getContext("2d"),
 	W: canvas.width,

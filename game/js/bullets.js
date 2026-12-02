@@ -1,17 +1,7 @@
-import {
-	BULLET_SIZE,
-	BULLET_SPEED,
-	GAME_STATES,
-	POINTS_PER_KILL,
-	walls,
-} from "./config.js";
-import { aabbOverlap } from "./collision.js";
-import { world } from "./world.js";
-
 const SHOT_COOLDOWN = 0.25;
 const MIN_SHOT_DISTANCE = 0.001;
 
-export function shootBullet() {
+function shootBullet() {
 	const { player, mouse, bullets } = world;
 	if (world.state !== GAME_STATES.PLAYING || player.shotTimer > 0) return;
 
@@ -36,7 +26,7 @@ export function shootBullet() {
 	player.shotTimer = SHOT_COOLDOWN;
 }
 
-export function updateBullets(dt) {
+function updateBullets(dt) {
 	const { player, bullets, W, H } = world;
 	player.shotTimer = Math.max(0, player.shotTimer - dt);
 

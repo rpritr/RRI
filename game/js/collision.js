@@ -1,7 +1,4 @@
-import { walls } from "./config.js";
-import { world } from "./world.js";
-
-export function aabbOverlap(a, b) {
+function aabbOverlap(a, b) {
 	return (
 		a.x < b.x + b.w &&
 		a.x + a.w > b.x &&
@@ -10,7 +7,7 @@ export function aabbOverlap(a, b) {
 	);
 }
 
-export function moveWithWalls(player, dx, dy) {
+function moveWithWalls(player, dx, dy) {
 	let enemyCollision = false;
 
 	player.x += dx;

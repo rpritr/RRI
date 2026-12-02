@@ -1,16 +1,6 @@
-import {
-	ENEMY_SIZE,
-	ENEMY_SPAWN_PADDING,
-	ENEMY_TYPES,
-	walls,
-} from "./config.js";
-import { aabbOverlap } from "./collision.js";
-import { damagePlayer } from "./player.js";
-import { world } from "./world.js";
-
 const ENEMY_WALK_FRAME_DURATION = 0.1;
 
-export function spawnWave(n) {
+function spawnWave(n) {
 	if (!Number.isInteger(n) || n < 1) {
 		throw new RangeError("Wave number must be a positive integer.");
 	}
@@ -81,7 +71,7 @@ export function spawnWave(n) {
 	world.enemies = enemies;
 }
 
-export function updateEnemies(dt) {
+function updateEnemies(dt) {
 	const { enemies, player } = world;
 	const playerX = player.x + player.w / 2;
 	const playerY = player.y + player.h / 2;

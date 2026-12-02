@@ -5,17 +5,9 @@
  * Cilj: igralec (moder pravokotnik) + WASD + zanka igre.
  * Teden 2+: tukaj dodamo sovražnika in trke.
  */
-import { GAME_STATES } from "./config.js";
-import { updateBullets } from "./bullets.js";
-import { spawnWave, updateEnemies } from "./enemies.js";
-import { bindInput } from "./input.js";
-import { createPlayer, updatePlayer } from "./player.js";
-import { draw } from "./render.js";
-import { world } from "./world.js";
-
 let lastTime = 0;
 
-export function resetGame() {
+function resetGame() {
 	world.player = createPlayer();
 	world.enemies = [];
 	world.wave = 0;

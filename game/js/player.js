@@ -1,17 +1,5 @@
-import {
-	GAME_STATES,
-	PLAYER_COLOR,
-	PLAYER_HURT_COOLDOWN,
-	PLAYER_MAX_HP,
-	PLAYER_SIZE,
-	PLAYER_SPEED,
-	SPRINT_MULTIPLIER,
-} from "./config.js";
-import { moveWithWalls } from "./collision.js";
-import { world } from "./world.js";
-
 // --- Igralec ---------------------------------------------------------------
-export function createPlayer() {
+function createPlayer() {
 	return {
 		x: world.W / 2 - PLAYER_SIZE / 2,
 		y: world.H / 2 - PLAYER_SIZE / 2,
@@ -31,7 +19,7 @@ export function createPlayer() {
 	};
 }
 
-export function damagePlayer() {
+function damagePlayer() {
 	const { player } = world;
 	if (player.hurtTimer > 0) return;
 
@@ -48,7 +36,7 @@ export function damagePlayer() {
  * Premakne igralca glede na WASD in ga omeji na rob platna.
  * @param {number} dt - Čas od zadnjega frejma v sekundah.
  */
-export function updatePlayer(dt) {
+function updatePlayer(dt) {
 	const { player, keys } = world;
 	player.hurtTimer = Math.max(0, player.hurtTimer - dt);
 	let dx = 0;

@@ -1,7 +1,3 @@
-import { GAME_STATES } from "./config.js";
-import { shootBullet } from "./bullets.js";
-import { world } from "./world.js";
-
 function normalizeKey(key) {
 	switch (key) {
 		case "arrowup":
@@ -18,7 +14,7 @@ function normalizeKey(key) {
 }
 
 // --- Tipkovnica -------------------------------------------------------------
-export function bindInput() {
+function bindInput() {
 	function toggleFullscreen() {
 		const isFullscreen =
 			document.fullscreenElement === world.canvas ||

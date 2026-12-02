@@ -12,15 +12,7 @@ Minimalna igriva osnova za **P16 Razvoj računalniških iger**.
 
 ## Zagon
 
-Iz mape `starter/`:
-
-```bash
-python3 -m http.server 8080
-```
-
-Odpri brskalnik: [http://localhost:8080](http://localhost:8080)
-
-(Druge možnosti: VS Code Live Server, `npx serve .` …)
+Odpri `index.html` v brskalniku. Strežnik ni potreben: skripte niso moduli, slike pa so navadne relativne poti.
 
 ## Datoteke
 
@@ -41,7 +33,7 @@ Tedni 2–8 nadgrajujejo **tvojo kopijo** te mape, ne predmetni `starter/` na Gi
 ## Naloga tedna 1
 
 1. Zaženi igro in preveri WASD ter sprint s tipko Shift.
-2. Oglej si module v `js/` in preveri premikanje igralca.
+2. Oglej si datoteke v `js/` in preveri premikanje igralca.
 3. Izpolni osnutek GDD: `../docs/GDD-predloga.md` (Zombie Survival ali Dungeon Escape).
 4. (Opcijsko) spremeni barvo ali hitrost igralca — in v enem stavku razloži, *kaj* si spremenil.
 

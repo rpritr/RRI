@@ -1,6 +1,3 @@
-import { GAME_STATES, walls } from "./config.js";
-import { world } from "./world.js";
-
 const PLAYER_SPRITE_FRAMES = {
 	down: [
 		{ x: 144, y: 86, w: 141, h: 203 },
@@ -31,34 +28,12 @@ const PLAYER_SPRITE_FRAMES = {
 let playerSprite = null;
 const playerSpriteImage = new Image();
 playerSpriteImage.addEventListener("load", () => {
-	const canvas = document.createElement("canvas");
-	canvas.width = playerSpriteImage.naturalWidth;
-	canvas.height = playerSpriteImage.naturalHeight;
-	const spriteContext = canvas.getContext("2d", { willReadFrequently: true });
-	if (!spriteContext) {
-		console.error("Could not create the player sprite canvas context.");
-		return;
-	}
-
-	spriteContext.drawImage(playerSpriteImage, 0, 0);
-	const imageData = spriteContext.getImageData(0, 0, canvas.width, canvas.height);
-	// The sprite sheet uses a solid #979797 background instead of transparency.
-	for (let i = 0; i < imageData.data.length; i += 4) {
-		if (
-			imageData.data[i] === 151 &&
-			imageData.data[i + 1] === 151 &&
-			imageData.data[i + 2] === 151
-		) {
-			imageData.data[i + 3] = 0;
-		}
-	}
-	spriteContext.putImageData(imageData, 0, 0);
-	playerSprite = canvas;
+	playerSprite = playerSpriteImage;
 });
 playerSpriteImage.addEventListener("error", () => {
 	console.error(`Could not load player sprite: ${playerSpriteImage.src}`);
 });
-playerSpriteImage.src = new URL("../assets/player.png", import.meta.url).href;
+playerSpriteImage.src = "assets/player.png";
 
 function loadEnemyWalkFrames(character) {
 	return Array.from({ length: 10 }, (_, index) => {
@@ -66,10 +41,7 @@ function loadEnemyWalkFrames(character) {
 		sprite.addEventListener("error", () => {
 			console.error(`Could not load enemy sprite: ${sprite.src}`);
 		});
-		sprite.src = new URL(
-			`../assets/enemy/${character}/Walk (${index + 1}).png`,
-			import.meta.url,
-		).href;
+		sprite.src = `assets/enemy/${character}/Walk-${index + 1}.png`;
 		return sprite;
 	});
 }
@@ -105,7 +77,7 @@ backgroundTexture.addEventListener("load", () => {
 backgroundTexture.addEventListener("error", () => {
 	console.error(`Could not load background texture: ${backgroundTexture.src}`);
 });
-backgroundTexture.src = new URL("../assets/bg.jpg", import.meta.url).href;
+backgroundTexture.src = "assets/bg.jpg";
 
 let wallPattern = null;
 const wallTexture = new Image();
@@ -120,10 +92,10 @@ wallTexture.addEventListener("load", () => {
 wallTexture.addEventListener("error", () => {
 	console.error(`Could not load wall texture: ${wallTexture.src}`);
 });
-wallTexture.src = new URL("../assets/wall.jpg", import.meta.url).href;
+wallTexture.src = "assets/wall.jpg";
 
 // --- Risanje ----------------------------------------------------------------
-export function draw() {
+function draw() {
 	const { ctx, W, H, player, enemies, bullets } = world;
 	// Počisti platno (temno ozadje — dopolnjuje CSS).
 	ctx.fillStyle = backgroundPattern ?? "#1a1d23";
