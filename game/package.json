@@ -1,0 +1,12 @@
+{
+  "name": "survival-the-final-wave",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "parcel index.html",
+    "build": "node scripts/build.js && node scripts/copy-assets.js"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  }
+}

@@ -7,6 +7,12 @@ A top-down survival shooter built with HTML Canvas and vanilla JavaScript.
 Open `index.html` in a browser. The game uses relative asset paths and does not
 require a build step or external libraries.
 
+## Production build
+
+Run `npm install` once, then `npm run build`. Upload the contents of `dist/`;
+the build includes one compiled JavaScript file, the stylesheet, and required
+assets.
+
 ## Controls
 
 - **W A S D** or arrow keys: move
@@ -15,7 +21,7 @@ require a build step or external libraries.
 - **P**: pause or resume
 - **M**: mute or unmute background music
 - **F**: toggle fullscreen
-- **R**: restart after a run
+- **R**: restart the game
 
 ## Gameplay
 

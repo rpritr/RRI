@@ -39,7 +39,7 @@ to 3 health points.
 | P | Pause or resume |
 | M | Mute or unmute music |
 | F | Toggle fullscreen |
-| R | Restart after game over |
+| R | Restart the game |
 
 ## Interface and audio
 
