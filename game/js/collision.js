@@ -11,7 +11,7 @@ function moveWithWalls(player, dx, dy) {
 	let enemyCollision = false;
 
 	player.x += dx;
-	const xHitsWall = walls.some((wall) => aabbOverlap(player, wall));
+	const xHitsWall = world.walls.some((wall) => aabbOverlap(player, wall));
 	const xHitsEnemy = world.enemies.some((enemy) => aabbOverlap(player, enemy));
 	if (xHitsWall || xHitsEnemy) {
 		player.x -= dx;
@@ -19,7 +19,7 @@ function moveWithWalls(player, dx, dy) {
 	enemyCollision ||= xHitsEnemy;
 
 	player.y += dy;
-	const yHitsWall = walls.some((wall) => aabbOverlap(player, wall));
+	const yHitsWall = world.walls.some((wall) => aabbOverlap(player, wall));
 	const yHitsEnemy = world.enemies.some((enemy) => aabbOverlap(player, enemy));
 	if (yHitsWall || yHitsEnemy) {
 		player.y -= dy;

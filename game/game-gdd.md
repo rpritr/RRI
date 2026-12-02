@@ -1,82 +1,62 @@
-# Game Design Document — Canvas premikanje
+# Game Design Document — Survival: The Final Wave
 
-## 1. Osnovni podatki
+## Overview
 
-| Polje | Vsebina |
-|-------|---------|
-| Naslov igre | Canvas premikanje (delovni naslov) |
-| Avtor / ekipa | Ni vpisano |
-| Žanr | Preprost 2D prototip |
-| Platforma | Spletni brskalnik (HTML Canvas in JavaScript) |
-| Ciljna dolžina ene seje | Ni določena; prototip še nima končnega cilja |
-| Datum / verzija GDD | 21. 10. 2026 / 1.0 |
+**Genre:** Top-down survival shooter  
+**Platform:** Web browser  
+**Technology:** HTML Canvas and vanilla JavaScript
 
-## 2. Kratek opis
+Survive waves of enemies, earn points for defeating them, and use doors to
+advance into new levels with randomized obstacles.
 
-Igralec vodi modrega lika po igralnem polju s tipkami WASD, s tipko Shift pa začasno pospeši. Trenutna različica še nima sovražnikov, točk ali pogoja za zmago.
+## Gameplay
 
-## 3. Tema
+The player moves around the canvas, aims with the mouse, and shoots at enemies.
+Enemies pursue the player and cause damage on contact. The game ends when the
+player's health reaches zero.
 
-- Svet in ton: preprosto temno igralno polje.
-- Referenčne igre: trenutno niso določene.
-- Canvas omogoča sprotno risanje igralca in preprosto posodabljanje njegovega položaja.
+- Player health: 10 points
+- Player movement speed: 220 pixels per second
+- Sprint: 1.6× movement speed
+- Walker: 70 pixels per second and 5 health
+- Runner: 140 pixels per second and 2 health
+- Each defeated enemy awards 10 points
 
-## 4. Jedrna mehanika
+## Progression
 
-| Mehanika | Vhod | Pravilo | Povratna informacija |
-|----------|------|---------|----------------------|
-| Premikanje in sprint | WASD, Shift | WASD premika lik v štiri smeri; diagonalno gibanje je normalizirano. Shift uporabi množilnik hitrosti 1,6. Lik ostane znotraj platna. | Lik se premika po platnu. |
+Each wave spawns as many enemies as its wave number. After every second wave
+is cleared, a door appears. Entering it generates a new obstacle layout and
+starts the next wave. A health pickup appears every third wave and restores up
+to 3 health points.
 
-## 5. Igralec
+## Controls
 
-- Velikost: 32 × 32 pikslov; začetni položaj je na sredini platna.
-- Hitrost: 220 pikslov na sekundo; med držanjem Shift se pomnoži z 1,6.
-- Zdravje in orožje: še nista določena ali implementirana.
-- Omejitev: igralec ne more zapustiti platna velikosti 800 × 450 pikslov.
+| Input | Action |
+| --- | --- |
+| W A S D or arrow keys | Move |
+| Mouse click | Shoot |
+| Shift | Sprint |
+| P | Pause or resume |
+| M | Mute or unmute music |
+| F | Toggle fullscreen |
+| R | Restart after game over |
 
-## 6. Sovražniki in ovire
+## Interface and audio
 
-Sovražniki so kvadratki velikosti 32 × 32 z 3 HP. Spawnajo se ob robu platna, ne na igralcu ali zidu. Projektil ob zadetku odstrani 1 HP; ko HP doseže 0, sovražnik izgine.
+The canvas displays health, score, current wave, and pause/game-over overlays.
+Background music loops during play and can be toggled with **M**. The scoreboard
+lists the five highest completed runs in the current browser session. In
+restricted sandboxed hosting, it falls back to in-memory storage and is cleared
+when the page reloads.
 
-## 7. Napredek in težavnost
+## Code organization
 
-- Val se začne pri 1 in vsebuje `2 + wave` sovražnikov. Ko je `enemies.length === 0`, igra pokliče `spawnWave(wave + 1)`.
-- Uboj sovražnika doda 10 točk; rezultat in trenutni val sta prikazana na platnu.
-- Zmaga ali poraz: trenutna različica nima pogoja za zmago ali poraz.
+Game settings and asset references are kept in `js/config.js`. Shared mutable
+game state and level obstacle generation live in `js/world.js`. Input,
+simulation, rendering, session-scoreboard, and game-loop code are separated
+into their corresponding files in `js/`.
 
-## 8. Stanja igre
+## Assets
 
-Igra ima trenutno samo igralno stanje: na platnu je prikazan lik, ki ga igralec premika.
-
-## 9. Uporabniški vmesnik
-
-- Med igro: temno platno in moder lik.
-- Navodilo na strani: premikanje s tipkami WASD in sprint s tipko Shift.
-- Meni, rezultat in zaslon za konec igre še niso implementirani.
-
-## 10. Asseti
-
-Zunanji asseti niso uporabljeni. Platno, ozadje in lik so narisani s HTML Canvasom.
-
-## 11. Tehnični okvir
-
-- Datoteke: `index.html`, `style.css` in moduli v `js/` (`config.js`, `world.js`, `input.js`, `player.js`, `render.js`, `game.js`).
-- Uporabljena sta HTML Canvas in osnovni JavaScript; zunanje knjižnice niso vključene.
-- Znana omejitev: gre za začetni prototip z eno igralno mehaniko.
-
-## 12. Nadaljnji razvoj
-
-- Izhodišče: trenutni prototip premikanja.
-- Naslednji koraki in končna ideja igre še niso določeni.
-- Prva različica je končana, ko se igra zažene v brskalniku in se lik pravilno premika po platnu.
-
-## 13. Tveganja in plan B
-
-- Tveganje: igra še nima jasnega cilja ali dodatnih mehanik.
-- Minimalna različica: ohraniti delujoče premikanje lika po platnu.
-
-## 14. Dnevnik sprememb
-
-| Datum | Sprememba |
-|-------|-----------|
-| 21. 10. 2026 | Izpolnjen GDD za trenutni prototip. |
+The `assets/` directory contains the player and enemy sprites, background and
+wall textures, door texture, and looping background music.

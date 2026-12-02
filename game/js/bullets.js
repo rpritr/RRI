@@ -1,6 +1,3 @@
-const SHOT_COOLDOWN = 0.25;
-const MIN_SHOT_DISTANCE = 0.001;
-
 function shootBullet() {
 	const { player, mouse, bullets } = world;
 	if (world.state !== GAME_STATES.PLAYING || player.shotTimer > 0) return;
@@ -40,7 +37,7 @@ function updateBullets(dt) {
 			bullet.x > W ||
 			bullet.y + bullet.h < 0 ||
 			bullet.y > H;
-		const hitWall = walls.some((wall) => aabbOverlap(bullet, wall));
+		const hitWall = world.walls.some((wall) => aabbOverlap(bullet, wall));
 
 		if (outsideCanvas || hitWall) {
 			bullets.splice(i, 1);

@@ -1,45 +1,52 @@
-# Starter — teden 1
+# Survival: The Final Wave
 
-Minimalna igriva osnova za **P16 Razvoj računalniških iger**.
+A top-down survival shooter built with HTML Canvas and vanilla JavaScript.
 
-## Kaj že dela
+## Run
 
-- Temno platno (Canvas), centrirano na strani
-- Modri pravokotnik = igralec
-- Premikanje: **W A S D**
-- Game loop z `requestAnimationFrame` in delta time
-- Igralec ne gre čez rob platna
+Open `index.html` in a browser. The game uses relative asset paths and does not
+require a build step or external libraries.
 
-## Zagon
+## Controls
 
-Odpri `index.html` v brskalniku. Strežnik ni potreben: skripte niso moduli, slike pa so navadne relativne poti.
+- **W A S D** or arrow keys: move
+- **Mouse click**: shoot
+- **Shift**: sprint
+- **P**: pause or resume
+- **M**: mute or unmute background music
+- **F**: toggle fullscreen
+- **R**: restart after a run
 
-## Datoteke
+## Gameplay
 
-| Datoteka | Namen |
-|----------|--------|
-| `index.html` | stran + canvas |
-| `style.css` | centiranje, temno ozadje |
-| `js/config.js` | konstante igralca |
-| `js/world.js` | stanje igre in platno |
-| `js/input.js` | branje tipk |
-| `js/player.js` | ustvarjanje in premikanje igralca |
-| `js/render.js` | risanje igre |
-| `js/game.js` | glavna zanka igre |
-| `assets/` | prazno v tednu 1; sprite/zvok v **projektni fazi** (glej `../projekt/`) |
+Survive increasingly large waves of enemies. Defeating all enemies advances
+the wave; after every second wave, enter the door to move to a new level with
+randomized walls. A health pickup appears every third wave and restores up to
+three health points.
 
-Tedni 2–8 nadgrajujejo **tvojo kopijo** te mape, ne predmetni `starter/` na GitHubu. Pregled: [`../TEDENSKI-NACRT.md`](../TEDENSKI-NACRT.md), vaje: [`../lab02/`](../lab02/) … [`../lab08/`](../lab08/).
+The scoreboard keeps the five highest completed runs for the current browser
+session. If the page is hosted in a sandbox that blocks `sessionStorage`, scores
+are kept in memory until the page is reloaded.
 
-## Naloga tedna 1
+## Project structure
 
-1. Zaženi igro in preveri WASD ter sprint s tipko Shift.
-2. Oglej si datoteke v `js/` in preveri premikanje igralca.
-3. Izpolni osnutek GDD: `../docs/GDD-predloga.md` (Zombie Survival ali Dungeon Escape).
-4. (Opcijsko) spremeni barvo ali hitrost igralca — in v enem stavku razloži, *kaj* si spremenil.
+| File or directory | Responsibility |
+| --- | --- |
+| `index.html` | Canvas, controls, scoreboard, and script loading order |
+| `style.css` | Page and scoreboard presentation |
+| `js/config.js` | Game settings, asset paths, colors, and sprite-sheet data |
+| `js/world.js` | Shared game state and randomized wall generation |
+| `js/session.js` | Session scoreboard storage and rendering |
+| `js/input.js` | Keyboard, mouse, fullscreen, and music controls |
+| `js/player.js` | Player movement, damage, and pickups |
+| `js/enemies.js` | Enemy waves, health pickups, and enemy movement |
+| `js/bullets.js` | Shooting, projectile movement, and hit detection |
+| `js/collision.js` | Collision helpers and player movement against obstacles |
+| `js/render.js` | Canvas drawing and asset loading |
+| `js/game.js` | Game lifecycle and animation loop |
+| `assets/` | Sprites, textures, and background music |
 
-## Priprava na teden 2
-
-- Kje v kodi bi dodal sovražnika (`x, y, w, h`)?
-- Uredi si Git: prvi commit “teden 1: starter teče”.
-
-Več: `../TEDENSKI-NACRT.md`, `../DIDAKTIKA-AI.md`.
+Scripts are regular browser scripts rather than ES modules, so keep their
+dependency order in `index.html`. Game tuning values and asset references
+belong in `js/config.js`; temporary values used only within a function remain
+local to that function.

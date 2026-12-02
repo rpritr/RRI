@@ -1,14 +1,18 @@
-const ENEMY_WALK_FRAME_DURATION = 0.1;
-
 function spawnHealthPickup(enemies) {
-	for (let attempt = 0; attempt < 100; attempt++) {
+	for (let attempt = 0; attempt < HEALTH_PICKUP_SPAWN_ATTEMPTS; attempt++) {
 		const pickup = {
-			x: 40 + Math.random() * (world.W - 80 - HEALTH_PICKUP_SIZE),
-			y: 40 + Math.random() * (world.H - 80 - HEALTH_PICKUP_SIZE),
+			x:
+				HEALTH_PICKUP_EDGE_PADDING +
+				Math.random() *
+					(world.W - HEALTH_PICKUP_EDGE_PADDING * 2 - HEALTH_PICKUP_SIZE),
+			y:
+				HEALTH_PICKUP_EDGE_PADDING +
+				Math.random() *
+					(world.H - HEALTH_PICKUP_EDGE_PADDING * 2 - HEALTH_PICKUP_SIZE),
 			w: HEALTH_PICKUP_SIZE,
 			h: HEALTH_PICKUP_SIZE,
 		};
-		const blockedByWall = walls.some((wall) => aabbOverlap(pickup, wall));
+		const blockedByWall = world.walls.some((wall) => aabbOverlap(pickup, wall));
 		const blockedByEnemy = enemies.some((enemy) => aabbOverlap(pickup, enemy));
 		const blockedByPlayer = aabbOverlap(pickup, world.player);
 		const blockedByDoor = world.door && aabbOverlap(pickup, world.door);
@@ -53,7 +57,7 @@ function spawnWave(n) {
 		const candidate = { ...position, w: ENEMY_SIZE, h: ENEMY_SIZE };
 		return (
 			!aabbOverlap(candidate, world.player) &&
-			!walls.some((wall) => aabbOverlap(candidate, wall))
+			!world.walls.some((wall) => aabbOverlap(candidate, wall))
 		);
 	});
 
@@ -71,7 +75,7 @@ function spawnWave(n) {
 		const candidate = { ...position, w: ENEMY_SIZE, h: ENEMY_SIZE };
 		if (enemies.some((enemy) => aabbOverlap(candidate, enemy))) continue;
 
-		const type = Math.random() < 2 / 3 ? "walker" : "runner";
+		const type = Math.random() < ENEMY_WALKER_CHANCE ? "walker" : "runner";
 		const stats = ENEMY_TYPES[type];
 		enemies.push({
 			...candidate,
@@ -92,7 +96,7 @@ function spawnWave(n) {
 	world.wave = n;
 	world.enemies = enemies;
 	world.healthPickup = null;
-	if (n % 3 === 0) {
+	if (n % HEALTH_PICKUP_WAVE_INTERVAL === 0) {
 		spawnHealthPickup(enemies);
 	}
 }
@@ -120,7 +124,7 @@ function updateEnemies(dt) {
 		enemy.x += moveX;
 		const xHitsPlayer = aabbOverlap(enemy, player);
 		if (xHitsPlayer) damagePlayer();
-		if (walls.some((wall) => aabbOverlap(enemy, wall)) || xHitsPlayer) {
+		if (world.walls.some((wall) => aabbOverlap(enemy, wall)) || xHitsPlayer) {
 			enemy.x -= moveX;
 		}
 
@@ -128,7 +132,7 @@ function updateEnemies(dt) {
 		enemy.y += moveY;
 		const yHitsPlayer = aabbOverlap(enemy, player);
 		if (yHitsPlayer) damagePlayer();
-		if (walls.some((wall) => aabbOverlap(enemy, wall)) || yHitsPlayer) {
+		if (world.walls.some((wall) => aabbOverlap(enemy, wall)) || yHitsPlayer) {
 			enemy.y -= moveY;
 		}
 
@@ -137,7 +141,8 @@ function updateEnemies(dt) {
 
 		if (enemy.x !== previousX || enemy.y !== previousY) {
 			enemy.walkTimer =
-				(enemy.walkTimer + dt) % (ENEMY_WALK_FRAME_DURATION * 10);
+				(enemy.walkTimer + dt) %
+				(ENEMY_WALK_FRAME_DURATION * ENEMY_WALK_FRAME_COUNT);
 			enemy.walkFrame = Math.floor(
 				enemy.walkTimer / ENEMY_WALK_FRAME_DURATION,
 			);

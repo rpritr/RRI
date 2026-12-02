@@ -23,7 +23,7 @@ function damagePlayer() {
 	const { player } = world;
 	if (player.hurtTimer > 0) return;
 
-	player.hp = Math.max(0, player.hp - 1);
+	player.hp = Math.max(0, player.hp - PLAYER_DAMAGE);
 	player.hurtTimer = PLAYER_HURT_COOLDOWN;
 	player.flashRed = true;
 	if (player.hp <= 0) {
@@ -54,8 +54,10 @@ function updatePlayer(dt) {
 		} else {
 			player.facing = dy > 0 ? "down" : "up";
 		}
-		player.walkTimer = (player.walkTimer + dt) % 0.48;
-		player.frame = Math.floor(player.walkTimer / 0.12);
+		player.walkTimer =
+			(player.walkTimer + dt) %
+			(PLAYER_WALK_FRAME_DURATION * PLAYER_WALK_FRAME_COUNT);
+		player.frame = Math.floor(player.walkTimer / PLAYER_WALK_FRAME_DURATION);
 	} else {
 		player.walkTimer = 0;
 		player.frame = 0;
@@ -68,7 +70,7 @@ function updatePlayer(dt) {
 		dy /= length;
 	}
 
-	const speedMultiplier = keys.shift ? SPRINT_MULTIPLIER : 1;
+	const speedMultiplier = keys.shift ? PLAYER_SPRINT_MULTIPLIER : 1;
 	const speed = player.speed * speedMultiplier;
 	const hitEnemy = moveWithWalls(player, dx * speed * dt, dy * speed * dt);
 	player.enemyCollision = hitEnemy;
