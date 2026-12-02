@@ -40,7 +40,7 @@ renderSessionScores();
 bindInput();
 
 window.addEventListener("keydown", (event) => {
-	if (event.key.toLowerCase() === "r" && !event.repeat) {
+	if (event.key.toLowerCase() === KEY_BINDINGS.restart && !event.repeat) {
 		resetGame();
 	}
 });

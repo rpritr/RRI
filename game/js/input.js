@@ -1,16 +1,5 @@
 function normalizeKey(key) {
-	switch (key) {
-		case "arrowup":
-			return "w";
-		case "arrowleft":
-			return "a";
-		case "arrowdown":
-			return "s";
-		case "arrowright":
-			return "d";
-		default:
-			return key;
-	}
+	return ARROW_KEY_MAPPINGS[key] ?? key;
 }
 
 // --- Tipkovnica -------------------------------------------------------------
@@ -92,12 +81,12 @@ function bindInput() {
 	window.addEventListener("keydown", (event) => {
 		const key = normalizeKey(event.key.toLowerCase());
 		startMusic();
-		if (key === "f" && !event.repeat) {
+		if (key === KEY_BINDINGS.fullscreen && !event.repeat) {
 			event.preventDefault();
 			toggleFullscreen();
 		}
 
-		if (key === "p" && !event.repeat) {
+		if (key === KEY_BINDINGS.pause && !event.repeat) {
 			if (world.state === GAME_STATES.PLAYING) {
 				world.state = GAME_STATES.PAUSED;
 			} else if (world.state === GAME_STATES.PAUSED) {
@@ -105,7 +94,7 @@ function bindInput() {
 			}
 		}
 
-		if (key === "m" && !event.repeat) {
+		if (key === KEY_BINDINGS.mute && !event.repeat) {
 			toggleMusic();
 		}
 

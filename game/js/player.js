@@ -43,10 +43,10 @@ function updatePlayer(dt) {
 	let dx = 0;
 	let dy = 0;
 
-	if (keys.w) dy -= 1;
-	if (keys.s) dy += 1;
-	if (keys.a) dx -= 1;
-	if (keys.d) dx += 1;
+	if (keys[KEY_BINDINGS.moveUp]) dy -= 1;
+	if (keys[KEY_BINDINGS.moveDown]) dy += 1;
+	if (keys[KEY_BINDINGS.moveLeft]) dx -= 1;
+	if (keys[KEY_BINDINGS.moveRight]) dx += 1;
 
 	if (dx !== 0 || dy !== 0) {
 		if (Math.abs(dx) > Math.abs(dy)) {
@@ -70,7 +70,9 @@ function updatePlayer(dt) {
 		dy /= length;
 	}
 
-	const speedMultiplier = keys.shift ? PLAYER_SPRINT_MULTIPLIER : 1;
+	const speedMultiplier = keys[KEY_BINDINGS.sprint]
+		? PLAYER_SPRINT_MULTIPLIER
+		: 1;
 	const speed = player.speed * speedMultiplier;
 	const hitEnemy = moveWithWalls(player, dx * speed * dt, dy * speed * dt);
 	player.enemyCollision = hitEnemy;

@@ -5,6 +5,24 @@ var GAME_STATES = {
 	GAME_OVER: "GAME_OVER",
 };
 
+var KEY_BINDINGS = {
+	moveUp: "w",
+	moveLeft: "a",
+	moveDown: "s",
+	moveRight: "d",
+	sprint: "shift",
+	pause: "p",
+	mute: "m",
+	fullscreen: "f",
+	restart: "r",
+};
+var ARROW_KEY_MAPPINGS = {
+	arrowup: KEY_BINDINGS.moveUp,
+	arrowleft: KEY_BINDINGS.moveLeft,
+	arrowdown: KEY_BINDINGS.moveDown,
+	arrowright: KEY_BINDINGS.moveRight,
+};
+
 var PLAYER_SPEED = 220;
 var PLAYER_SPRINT_MULTIPLIER = 1.6;
 var PLAYER_SIZE = 32;
@@ -130,4 +148,10 @@ var HUD_HEALTH_BAR_TOP = 32;
 var HUD_TEXT_TOP = 24;
 var HUD_WAVE_TEXT_TOP = 46;
 
-var INITIAL_KEYS = { w: false, a: false, s: false, d: false, shift: false };
+var INITIAL_KEYS = {
+	[KEY_BINDINGS.moveUp]: false,
+	[KEY_BINDINGS.moveLeft]: false,
+	[KEY_BINDINGS.moveDown]: false,
+	[KEY_BINDINGS.moveRight]: false,
+	[KEY_BINDINGS.sprint]: false,
+};
